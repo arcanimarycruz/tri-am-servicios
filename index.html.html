@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRI-AM International — Servicios en Yiwu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:   #141010;
+  --gold:  #B8972A;
+  --glt:   #D4AF50;
+  --gbg:   #F6F0DC;
+  --cream: #FAFAF7;
+  --warm:  #F3F0E8;
+  --muted: #7A7060;
+  --white: #FFFFFF;
+  --red:   #7C1D1D;
+  --bdr:   rgba(184,151,42,0.20);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--cream); color:var(--ink); font-family:'Outfit',sans-serif; font-weight:300; line-height:1.75; font-size:15px; }
+strong { font-weight:600; }
+
+.wrap     { max-width:860px; margin:0 auto; padding:0 36px; }
+.section  { max-width:860px; margin:0 auto; padding:50px 36px; }
+.eyebrow  { font-size:10px; letter-spacing:3.5px; text-transform:uppercase; color:var(--gold); font-weight:500; }
+.rule     { width:40px; height:2px; background:var(--gold); margin:12px 0 26px; }
+.sec-title{ font-family:'Playfair Display',serif; font-size:26px; font-weight:400; line-height:1.2; }
+.hr       { border:none; border-top:1px solid var(--bdr); max-width:860px; margin:0 auto; }
+
+/* ── HEADER ─── */
+header { background:var(--ink); }
+.hdr-bar { display:flex; justify-content:space-between; align-items:center; padding:16px 36px; border-bottom:1px solid rgba(255,255,255,0.06); }
+.logo { font-family:'Playfair Display',serif; font-size:18px; letter-spacing:2px; color:#fff; }
+.logo em { color:var(--glt); font-style:italic; }
+.hdr-sub { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.35); }
+.hero { padding:52px 36px 48px; max-width:860px; margin:0 auto; }
+.hero-ey { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--glt); margin-bottom:16px; }
+.hero-h1 { font-family:'Playfair Display',serif; font-size:clamp(32px,5vw,52px); font-weight:400; color:#fff; line-height:1.1; margin-bottom:18px; }
+.hero-h1 em { color:var(--glt); font-style:italic; }
+.hero-p { font-size:14px; color:rgba(255,255,255,0.5); max-width:480px; line-height:1.9; }
+.pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
+.pill { background:rgba(255,255,255,0.05); border:1px solid rgba(184,151,42,0.28); color:rgba(255,255,255,0.6); font-size:11.5px; padding:5px 13px; border-radius:20px; }
+
+/* ── NOTICE ─── */
+.notice { background:var(--gold); padding:14px 36px; }
+.notice-inner { max-width:860px; margin:0 auto; display:flex; gap:10px; align-items:center; font-size:13.5px; color:#fff; }
+
+/* ── PACKAGES ─── */
+.pkg-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+
+.pkg { border:1.5px solid var(--bdr); border-radius:8px; overflow:hidden; background:var(--white); display:flex; flex-direction:column; transition:transform .2s,box-shadow .2s; }
+.pkg:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,0.08); }
+.pkg.highlight { border-color:var(--gold); }
+
+.pkg-head { padding:22px 24px 18px; border-bottom:1px solid var(--bdr); }
+.pkg.highlight .pkg-head { background:var(--ink); }
+.pkg-type { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.pkg.highlight .pkg-type { color:var(--glt); }
+.pkg-name { font-family:'Playfair Display',serif; font-size:19px; font-weight:400; color:var(--ink); }
+.pkg.highlight .pkg-name { color:#fff; }
+.pkg-sub { font-size:12px; color:var(--muted); margin-top:4px; }
+.pkg.highlight .pkg-sub { color:rgba(255,255,255,0.4); }
+
+.pkg-body { padding:18px 24px 10px; flex:1; }
+.pkg-item { display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--bdr); font-size:13.5px; align-items:flex-start; }
+.pkg-item:last-child { border-bottom:none; }
+.pkg-item .ic { flex-shrink:0; font-size:14px; margin-top:2px; }
+
+/* ── PRICE TABLE inside card ─── */
+.price-table { border-top:1px solid var(--bdr); }
+.price-table-head { display:grid; grid-template-columns:1fr 1fr; padding:10px 24px 8px; background:var(--warm); border-bottom: 1px solid var(--bdr); gap: 10px; }
+.pkg.highlight .price-table-head { background:rgba(184,151,42,0.08); }
+.price-table-head span { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); }
+.price-table-head span:last-child { border-left: 1px solid var(--bdr); padding-left: 14px; }
+.price-row { display:grid; grid-template-columns:1fr 1fr; padding:10px 24px; border-top:1px solid var(--bdr); align-items:center; }
+.price-row.extra { background:var(--gbg); }
+.price-days { font-size:13.5px; color:var(--muted); }
+.price-days strong { color:var(--ink); }
+.price-amt { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); }
+.price-note-small { font-size:11px; color:var(--muted); margin-top:1px; }
+
+.pkg-foot { padding:14px 24px; border-top:1px solid var(--bdr); background:var(--warm); display:flex; justify-content:space-between; align-items:center; }
+.pkg.highlight .pkg-foot { background:rgba(184,151,42,0.06); }
+.foot-note { font-size:12px; color:var(--muted); }
+.pkg-cta { background:var(--ink); color:#fff; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:9px 16px; border-radius:3px; cursor:pointer; border:none; font-family:'Outfit',sans-serif; font-weight:500; transition:background .18s; white-space:nowrap; }
+.pkg-cta:hover { background:var(--gold); }
+
+/* ── HOTEL TYPES ─── */
+.hotel-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.hotel-card { border:1px solid var(--bdr); border-radius:6px; padding:18px 18px 14px; background:var(--white); }
+.hotel-tier { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:6px; }
+.hotel-tier.lux { color:var(--gold); }
+.hotel-tier.mid { color:#7A7060; }
+.hotel-tier.eco { color:#9A9080; }
+.hotel-stars { font-size:12px; margin-bottom:8px; }
+.hotel-range { font-family:'Playfair Display',serif; font-size:18px; color:var(--gold); margin-bottom:6px; }
+.hotel-desc { font-size:12.5px; color:var(--muted); line-height:1.7; }
+
+/* ── NOT INCLUDED ─── */
+.excl-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.excl-item { display:flex; gap:9px; align-items:flex-start; font-size:13.5px; color:var(--muted); padding:10px 13px; background:var(--white); border:1px solid var(--bdr); border-radius:5px; }
+.excl-item .xi { color:var(--red); flex-shrink:0; }
+
+/* ── PAY BOX ─── */
+.pay-box { background:var(--ink); border-radius:8px; padding:36px 38px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.pl-tag { font-size:10px; letter-spacing:3.5px; text-transform:uppercase; color:var(--glt); margin-bottom:10px; }
+.pay-box h3 { font-family:'Playfair Display',serif; font-size:20px; color:#fff; margin-bottom:10px; }
+.pay-box > div > p { font-size:13.5px; color:rgba(255,255,255,0.5); line-height:1.85; }
+.pay-steps { display:flex; flex-direction:column; gap:13px; }
+.ps { display:flex; gap:13px; align-items:flex-start; }
+.ps-num { width:26px; height:26px; border-radius:50%; background:var(--gold); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.ps-text { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.7; padding-top:3px; }
+.ps-text strong { color:rgba(255,255,255,0.85); }
+
+/* ── SOURCING ─── */
+.src-band { background:var(--warm); border-top:3px solid var(--gold); padding:42px 36px; }
+.src-inner { max-width:860px; margin:0 auto; }
+.src-band h2 { font-family:'Playfair Display',serif; font-size:24px; margin:10px 0 10px; }
+.src-band p { font-size:14px; color:var(--muted); max-width:580px; line-height:1.9; }
+
+/* ── COMMISSION TABLE ─── */
+.com-wrap { border:1.5px solid var(--bdr); border-radius:7px; overflow:hidden; background:var(--white); max-width:520px; }
+.com-head { background:var(--ink); padding:14px 26px; display:grid; grid-template-columns:1fr 1fr; }
+.com-head span { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.4); }
+.com-row { display:grid; grid-template-columns:1fr 1fr; padding:14px 26px; border-top:1px solid var(--bdr); align-items:center; transition:background .15s; }
+.com-row:hover { background:var(--warm); }
+.com-range { font-size:13.5px; color:var(--ink); }
+.com-pct { font-family:'Playfair Display',serif; font-size:20px; color:var(--gold); }
+.com-footer { padding:12px 26px; background:var(--gbg); border-top:1px solid var(--bdr); font-size:12px; color:var(--muted); }
+
+/* ── INFO BOX ─── */
+.info-box { background:#FFF9E8; border:1px solid rgba(184,151,42,0.28); border-radius:5px; padding:12px 16px; font-size:13px; color:var(--muted); display:flex; gap:9px; margin-top:16px; }
+.info-box .ib { font-size:16px; flex-shrink:0; }
+
+/* ── DISCLAIMER / FOOTER ─── */
+.disclaimer { background:var(--warm); border-top:2px solid var(--gold); padding:20px 36px; }
+.disc-inner { max-width:860px; margin:0 auto; font-size:12.5px; color:var(--muted); display:flex; gap:12px; align-items:flex-start; }
+.disc-inner .di { font-size:17px; flex-shrink:0; }
+footer { background:var(--ink); color:rgba(255,255,255,0.3); text-align:center; padding:26px 36px; font-size:11px; letter-spacing:1px; }
+footer strong { color:var(--glt); font-weight:400; }
+footer a { color:var(--gold); text-decoration:none; }
+
+@media(max-width:640px) {
+  .hdr-bar,.hero,.section,.notice,.src-band,.disclaimer { padding-left:20px; padding-right:20px; }
+  .pkg-grid,.hotel-grid,.excl-grid,.pay-box { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-bar">
+    <div class="logo">TRI-AM <em>International</em></div>
+    <div class="hdr-sub">Yiwu, China · Sourcing & Export</div>
+  </div>
+  <div class="hero">
+    <div class="hero-ey">Servicios para compradores internacionales</div>
+    <h1 class="hero-h1">Tu operación en China,<br><em>sin complicaciones.</em></h1>
+    <p class="hero-p">Traslados, acompañamiento en el Mercado de Yiwu, búsqueda de proveedores y gestión completa de exportación. Hablamos tu idioma, conocemos el terreno.</p>
+    <div class="pills">
+      <span class="pill">🇨🇳 Yiwu · Mercado Internacional</span>
+      <span class="pill">✈️ Traslados desde Shanghai</span>
+      <span class="pill">📦 Exportación & Envíos</span>
+      <span class="pill">🗣️ Español · Chino</span>
+    </div>
+  </div>
+</header>
+
+<!-- NOTICE -->
+<div class="notice">
+  <div class="notice-inner">
+    <span style="font-size:17px;">⚠️</span>
+    <span><strong>Pago anticipado requerido.</strong> Todos los paquetes se confirman únicamente al recibir el pago. Sin pago previo no hay reserva asegurada.</span>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div class="section">
+  <div class="eyebrow">Elige tu paquete</div>
+  <h2 class="sec-title">Paquetes de Visita a Yiwu</h2>
+  <div class="rule"></div>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">Dos paquetes según tu punto de llegada. Elige la cantidad de días de acompañamiento que necesites.</p>
+
+  <div class="info-box" style="margin-bottom:26px;">
+    <span class="ib">👥</span>
+    <span>Si viajan <strong>3 o más personas</strong> contáctanos para una cotización grupal adaptada.</span>
+  </div>
+
+  <div class="pkg-grid">
+
+    <!-- PKG 1: Yiwu -->
+    <div class="pkg">
+      <div class="pkg-head">
+        <div class="pkg-type">Paquete 1</div>
+        <div class="pkg-name">Llegada a Yiwu</div>
+        <div class="pkg-sub">Recogida privada desde estación de tren o aeropuerto de Yiwu</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-item"><span class="ic">🚉</span><div>Traslado privado desde la Estación de Tren de Yiwu o Aeropuerto YIW hasta tu alojamiento</div></div>
+        <div class="pkg-item"><span class="ic">🏨</span><div>Coordinación de reserva de hotel (alojamiento no incluido en el precio del paquete)</div></div>
+        <div class="pkg-item"><span class="ic">👩‍💼</span><div>Acompañamiento con traductor bilingüe Español–Chino durante los días en el Mercado de Yiwu</div></div>
+        <div class="pkg-item"><span class="ic">🔍</span><div>Negociación con proveedores, orientación por pabellones y registro fotográfico</div></div>
+        <div class="pkg-item"><span class="ic">📋</span><div>Lista consolidada de proveedores visitados al finalizar</div></div>
+      </div>
+      <div class="price-table">
+        <div class="price-table-head">
+          <span>Días de acompañamiento</span>
+          <span>Precio USD · CNY ref.</span>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>2 días</strong></div></div>
+          <div><div class="price-amt">$419</div><div class="price-note-small">≈ ¥3,020 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>3 días</strong></div></div>
+          <div><div class="price-amt">$629</div><div class="price-note-small">≈ ¥4,530 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>4 días</strong></div></div>
+          <div><div class="price-amt">$839</div><div class="price-note-small">≈ ¥6,040 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>5 días</strong></div></div>
+          <div><div class="price-amt">$1,049</div><div class="price-note-small">≈ ¥7,550 CNY</div></div>
+        </div>
+        <div class="price-row extra">
+          <div><div class="price-days">Día adicional</div></div>
+          <div><div class="price-amt" style="font-size:18px;">+ $209</div><div class="price-note-small">≈ ¥1,500 CNY · por día extra</div></div>
+        </div>
+      </div>
+      <div class="pkg-foot">
+        <div class="foot-note">Pago anticipado · alojamiento no incluido</div>
+        <a href="mailto:info@tri-am.net" class="pkg-cta">Consultar →</a>
+      </div>
+    </div>
+
+    <!-- PKG 2: Shanghai -->
+    <div class="pkg highlight">
+      <div class="pkg-head">
+        <div class="pkg-type">Paquete 2</div>
+        <div class="pkg-name">Llegada a Shanghai</div>
+        <div class="pkg-sub">Recogida en Aeropuerto PVG y transporte privado hasta Yiwu</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-item"><span class="ic">✈️</span><div>Recogida en Aeropuerto de Shanghai Pudong (PVG) con letrero con tu nombre</div></div>
+        <div class="pkg-item"><span class="ic">🚗</span><div>Transporte privado por carretera Shanghai–Yiwu en el mismo día — <strong>~3 horas desde Shanghai</strong></div></div>
+        <div class="pkg-item"><span class="ic">🏨</span><div>Coordinación de reserva de hotel (alojamiento no incluido en el precio del paquete)</div></div>
+        <div class="pkg-item"><span class="ic">👩‍💼</span><div>Acompañamiento con traductor bilingüe Español–Chino durante los días en el Mercado de Yiwu</div></div>
+        <div class="pkg-item"><span class="ic">🔍</span><div>Negociación con proveedores, orientación por pabellones y registro fotográfico</div></div>
+        <div class="pkg-item"><span class="ic">📋</span><div>Lista consolidada de proveedores visitados al finalizar</div></div>
+      </div>
+      <div class="price-table">
+        <div class="price-table-head">
+          <span>Días de acompañamiento</span>
+          <span>Precio USD · CNY ref.</span>
+        </div>
+        <div class="price-row" style="background:rgba(184,151,42,0.08); border-left: 3px solid var(--gold);">
+          <div><div class="price-days" style="font-size:12.5px;"><strong>Traslado Shanghai–Yiwu</strong><span style="display:block;font-size:11px;color:rgba(255,255,255,0.4);">Incluido en todos los precios · fijo</span></div></div>
+          <div><div class="price-amt" style="font-size:18px;">$300</div><div class="price-note-small">≈ ¥2,160 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>2 días</strong><span style="display:block;font-size:11px;color:var(--muted);">$419 + $300</span></div></div>
+          <div><div class="price-amt">$719</div><div class="price-note-small">≈ ¥5,180 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>3 días</strong><span style="display:block;font-size:11px;color:var(--muted);">$629 + $300</span></div></div>
+          <div><div class="price-amt">$929</div><div class="price-note-small">≈ ¥6,690 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>4 días</strong><span style="display:block;font-size:11px;color:var(--muted);">$839 + $300</span></div></div>
+          <div><div class="price-amt">$1,139</div><div class="price-note-small">≈ ¥8,200 CNY</div></div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-days"><strong>5 días</strong><span style="display:block;font-size:11px;color:var(--muted);">$1,049 + $300</span></div></div>
+          <div><div class="price-amt">$1,349</div><div class="price-note-small">≈ ¥9,710 CNY</div></div>
+        </div>
+        <div class="price-row extra">
+          <div><div class="price-days">Día adicional</div></div>
+          <div><div class="price-amt" style="font-size:18px;">+ $209</div><div class="price-note-small">≈ ¥1,500 CNY · por día extra</div></div>
+        </div>
+      </div>
+      <div class="pkg-foot">
+        <div class="foot-note">Pago anticipado · alojamiento no incluido</div>
+        <a href="mailto:info@tri-am.net" class="pkg-cta">Consultar →</a>
+      </div>
+    </div>
+
+  </div><!-- /pkg-grid -->
+</div>
+
+<hr class="hr">
+
+<!-- HOTEL TYPES -->
+<div class="section" style="padding-top:46px;padding-bottom:46px;">
+  <div class="eyebrow">Hospedaje</div>
+  <h2 class="sec-title">Opciones de Hotel en Yiwu</h2>
+  <div class="rule"></div>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">La coordinación y reserva de hotel está incluida en ambos paquetes sin cargo adicional. El costo del alojamiento se paga directamente a la propiedad. Te presentamos opciones según tu presupuesto.</p>
+
+  <div class="hotel-grid">
+    <div class="hotel-card">
+      <div class="hotel-tier lux">⭐⭐⭐⭐⭐ Premium</div>
+      <div class="hotel-stars">Hotel de lujo</div>
+      <div class="hotel-range">$150–200 <span style="font-size:12px;color:var(--muted);font-family:'Outfit',sans-serif;">USD/noche</span></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">≈ ¥1,080–1,440 CNY/noche</div>
+      <p class="hotel-desc">Servicio premium, restaurante internacional, spa y atención en inglés. Para quienes priorizan la máxima comodidad.</p>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-tier mid">⭐⭐⭐⭐ Recomendado</div>
+      <div class="hotel-stars">Hotel de categoría media-alta</div>
+      <div class="hotel-range">$80–110 <span style="font-size:12px;color:var(--muted);font-family:'Outfit',sans-serif;">USD/noche</span></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">≈ ¥580–790 CNY/noche</div>
+      <p class="hotel-desc">Muy popular entre compradores internacionales. Excelente relación calidad-precio, habitaciones cómodas y buena ubicación.</p>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-tier eco">⭐⭐⭐ Económico</div>
+      <div class="hotel-stars">Hotel estándar</div>
+      <div class="hotel-range">$42–65 <span style="font-size:12px;color:var(--muted);font-family:'Outfit',sans-serif;">USD/noche</span></div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">≈ ¥300–470 CNY/noche</div>
+      <p class="hotel-desc">Opción funcional para presupuestos ajustados. Siempre compartimos fotos reales y opciones verificadas antes de confirmar.</p>
+    </div>
+  </div>
+
+
+</div>
+
+<hr class="hr">
+
+<!-- NOT INCLUDED -->
+<div class="section" style="padding-top:42px;padding-bottom:42px;">
+  <div class="eyebrow">Importante</div>
+  <h2 class="sec-title">No incluido en los paquetes</h2>
+  <div class="rule"></div>
+  <div class="excl-grid">
+    <div class="excl-item"><span class="xi">✗</span><span>Alojamiento — se coordina la reserva, pero se paga aparte</span></div>
+    <div class="excl-item"><span class="xi">✗</span><span>Comidas y bebidas durante la visita</span></div>
+    <div class="excl-item"><span class="xi">✗</span><span>Transporte interno dentro de Yiwu durante los días en el mercado</span></div>
+    <div class="excl-item"><span class="xi">✗</span><span>Costo de mercancía y pedidos a proveedores</span></div>
+    <div class="excl-item"><span class="xi">✗</span><span>Visa China — cada viajero la gestiona por su cuenta</span></div>
+    <div class="excl-item"><span class="xi">✗</span><span>Honorarios de sourcing y exportación (ver sección siguiente)</span></div>
+  </div>
+</div>
+
+<hr class="hr">
+
+<!-- HOW TO BOOK -->
+<div class="section">
+  <div class="eyebrow">Proceso de reserva</div>
+  <h2 class="sec-title">Cómo reservar</h2>
+  <div class="rule"></div>
+  <div class="pay-box">
+    <div>
+      <div class="pl-tag">Política de pago</div>
+      <h3>Pago anticipado, sin excepciones</h3>
+      <p>El pago previo garantiza tu traslado, la coordinación del hotel y la disponibilidad del traductor. Sin pago confirmado, no hay reserva.</p>
+    </div>
+    <div class="pay-steps">
+      <div class="ps"><div class="ps-num">1</div><div class="ps-text"><strong>Elige tu paquete y días.</strong> Confírmanos tus fechas exactas de vuelo.</div></div>
+      <div class="ps"><div class="ps-num">2</div><div class="ps-text"><strong>Recibe la propuesta formal</strong> con precio total y datos de pago.</div></div>
+      <div class="ps"><div class="ps-num">3</div><div class="ps-text"><strong>Realiza el pago anticipado.</strong> Con el pago confirmado coordinamos todo.</div></div>
+      <div class="ps"><div class="ps-num">4</div><div class="ps-text"><strong>Recibe tu itinerario</strong> y estamos en contacto hasta el día de tu llegada.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCING BAND -->
+<div class="src-band">
+  <div class="src-inner">
+    <div class="eyebrow">Servicios de comercio exterior</div>
+    <h2>Sourcing, Coordinación & Exportación</h2>
+    <p>Una vez que identificas a tus proveedores — ya sea durante tu visita o nosotros para ti — TRI-AM International gestiona todo: verificación, pedidos, control de calidad, documentación y envío hasta tu país.</p>
+  </div>
+</div>
+
+<!-- COMMISSION TABLE -->
+<div class="section">
+  <div class="eyebrow">Modelo de cobro</div>
+  <h2 class="sec-title">Comisiones por Compra</h2>
+  <div class="rule"></div>
+  <p style="color:var(--muted);font-size:14px;margin-bottom:22px;">Se aplica sobre el valor total FOB del pedido. A mayor volumen, mejor tarifa.</p>
+
+  <div class="com-wrap">
+    <div class="com-head">
+      <span>Valor del pedido (USD)</span>
+      <span>Comisión TRI-AM</span>
+    </div>
+    <div class="com-row" style="background:var(--gbg);"><span class="com-range">Menos de $10,000</span><span class="com-pct" style="font-size:16px;">$400 <span style="font-size:12px;font-family:'Outfit',sans-serif;color:var(--muted);font-weight:300;">fijo</span></span></div>
+    <div class="com-row"><span class="com-range">$10,000 — $30,000</span><span class="com-pct">5.0%</span></div>
+    <div class="com-row"><span class="com-range">$30,001 — $60,000</span><span class="com-pct">4.0%</span></div>
+    <div class="com-row"><span class="com-range">$60,001 — $100,000</span><span class="com-pct">3.5%</span></div>
+    <div class="com-row"><span class="com-range">Más de $100,000</span><span class="com-pct">3.0%</span></div>
+    <div class="com-footer">✦ A mayor volumen, mejor tarifa · <a href="mailto:info@tri-am.net" style="color:var(--gold);">info@tri-am.net</a></div>
+  </div>
+
+  <div class="info-box">
+    <span class="ib">📌</span>
+    <span>La comisión aplica cuando TRI-AM International participa activamente en el proceso: verificación del proveedor, negociación en chino, gestión del pedido, seguimiento de producción, inspección pre-embarque y coordinación de exportación. <strong>Si el cliente gestiona la compra de forma completamente independiente y sin nuestra intervención, la comisión no aplica.</strong></span>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <div class="disc-inner">
+    <span class="di">📌</span>
+    <span>Precios en USD referenciales, sujetos a confirmación según fechas y disponibilidad. Los honorarios de sourcing se detallan en propuesta formal antes de iniciar. Ningún cobro se realiza sin confirmación previa del cliente. TRI-AM International opera con total transparencia.</span>
+  </div>
+</div>
+
+<footer>
+  <strong>TRI-AM International</strong> · Yiwu, China<br>
+  <span style="margin-top:5px;display:block;opacity:0.5;fo
